@@ -2,7 +2,7 @@
 $nome = $nome ?? '';
 $titulo = $titulo ?? '';
 $resumo = $resumo ?? '';
-$fotoPerfil = $fotoPerfil ?? 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=400&auto=format&fit=crop&q=80';
+$fotoPerfil = trim($fotoPerfil ?? '');
 $email = $email ?? '';
 $telefone = $telefone ?? '';
 ?>
@@ -13,70 +13,124 @@ $telefone = $telefone ?? '';
   <aside class="sidebar">
     <!-- Foto e Nome -->
     <div class="profile-section">
-      <img src="<?= htmlspecialchars($fotoPerfil, ENT_QUOTES, 'UTF-8') ?>"
-        alt="<?= htmlspecialchars($nome !== '' ? $nome : 'Foto de perfil', ENT_QUOTES, 'UTF-8') ?>" class="avatar">
-      <h1 class="profile-name"><?= htmlspecialchars($nome, ENT_QUOTES, 'UTF-8') ?></h1>
-      <p class="profile-title"><?= htmlspecialchars($titulo, ENT_QUOTES, 'UTF-8') ?></p>
-      <a href="index.php?resource=projetos"class="btn-projetos">Portfólio</a>
+      <?php if ($fotoPerfil !== ''): ?>
+        <img src="<?= htmlspecialchars($fotoPerfil, ENT_QUOTES, 'UTF-8') ?>"
+          alt="<?= htmlspecialchars($nome !== '' ? $nome : 'Foto de perfil', ENT_QUOTES, 'UTF-8') ?>" class="avatar">
+      <?php else: ?>
+        <img src="/htdocs/site_pessoal/public/img/rosiane.jpeg"
+          alt="<?= htmlspecialchars($nome !== '' ? $nome : 'Rosiane Passos', ENT_QUOTES, 'UTF-8') ?>" class="avatar">
+      <?php endif; ?>
+      <h1 class="profile-name mt-5">
+        <?= htmlspecialchars($nome !== '' ? $nome : 'Nome não informado', ENT_QUOTES, 'UTF-8') ?>
+      </h1>
+      <?php if ($titulo !== ''): ?>
+        <p class="profile-title"><?= htmlspecialchars($titulo, ENT_QUOTES, 'UTF-8') ?></p>
+      <?php endif; ?>
+      <a href="index.php?resource=projetos" class="btn-projetos">Portfólio</a>
     </div>
 
-
-
-   <section class="sidebar-block">
-
-    <div class="social-links">
+    <!-- Redes Sociais -->
+    <section class="sidebar-block">
+      <div class="social-links">
         <?php if (!empty($redesSociais)): ?>
-            <?php foreach ($redesSociais as $rede): ?>
-                <a
-                    href="<?= htmlspecialchars($rede->getUrl(), ENT_QUOTES, 'UTF-8') ?>"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label="<?= htmlspecialchars($rede->getNome(), ENT_QUOTES, 'UTF-8') ?>"
-                    class="social-btn"
-                >
-                    <i class="<?= htmlspecialchars($rede->getIcone(), ENT_QUOTES, 'UTF-8') ?>"></i>
-                </a>
-            <?php endforeach; ?>
+          <?php foreach ($redesSociais as $rede): ?>
+            <?php
+            if (is_array($rede)) {
+              $nome_socialmidia = trim((string) ($rede['nome_socialmidia'] ?? $rede['nome'] ?? ''));
+              $urlRede = trim((string) ($rede['link_pagina'] ?? $rede['url'] ?? ''));
+              $iconeRede = trim((string) ($rede['icone'] ?? 'fa-brands fa-facebook-f'));
+            } else {
+              $nome_socialmidia = method_exists($rede, 'getNomeRedeSocial') ? trim($rede->getNomeRedeSocial()) : 'Rede Social';
+              $urlRede = method_exists($rede, 'getUrl') ? trim($rede->getUrl()) : '';
+              $iconeRede = method_exists($rede, 'getIconeRedeSocial') ? trim($rede->getIconeRedeSocial()) : 'fa-brands fa-facebook-f';
+            }
+
+            if ($urlRede !== '' && !preg_match('#^https?://#i', $urlRede)) {
+              $urlRede = 'https://' . ltrim($urlRede, '/');
+            }
+            ?>
+            <?php if ($urlRede !== ''): ?>
+              <a href="<?= htmlspecialchars($urlRede, ENT_QUOTES, 'UTF-8') ?>" target="_blank"
+                rel="noopener noreferrer"
+                aria-label="<?= htmlspecialchars($nome_socialmidia, ENT_QUOTES, 'UTF-8') ?>"
+                title="<?= htmlspecialchars($nome_socialmidia, ENT_QUOTES, 'UTF-8') ?>"
+                class="social-btn">
+                <i class="<?= htmlspecialchars($iconeRede !== '' ? $iconeRede : 'fa-brands fa-facebook-f', ENT_QUOTES, 'UTF-8') ?>" aria-hidden="true"></i>
+              </a>
+            <?php endif; ?>
+          <?php endforeach; ?>
         <?php else: ?>
-            <a href="#" class="social-btn" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
-            <a href="#" class="social-btn" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
-            <a href="#" class="social-btn" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+          <a href="#" class="social-btn" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#" class="social-btn" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+          <a href="#" class="social-btn" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
         <?php endif; ?>
-    </div>
-</section>
+      </div>
+    </section>
 
+    <!-- Contato -->
+    <section class="sidebar-block">
+      <h2 class="sidebar-title-contact">Contato</h2>
 
- <!-- Contato -->
-<section class="sidebar-block">
-    <h2 class="sidebar-title">CONTATO</h2>
-
-    <?php if (!empty($perfil)): ?>
+      <?php if (!empty($perfil)): ?>
         <ul class="contact-list">
-            <?php if ($perfil->getEmailContato() !== ''): ?>
-                <li>
-                       <p><i class="fa-solid fa-envelope"></i><?= htmlspecialchars($perfil->getEmailContato(), ENT_QUOTES, 'UTF-8') ?></p>    
-                </li>
-            <?php endif; ?>
+          <?php if ($perfil->getEmailContato() !== ''): ?>
+            <li>
+              <p><i class="fa-solid fa-envelope"></i><?= htmlspecialchars($perfil->getEmailContato(), ENT_QUOTES, 'UTF-8') ?></p>
+            </li>
+          <?php endif; ?>
 
-            <?php if ($perfil->getTelefone() !== ''): ?>
-                <li>
-
-                       <p><i class="fa-solid fa-phone"></i><?=htmlspecialchars($perfil->getTelefone(), ENT_QUOTES, 'UTF-8')  ?></p>
-                </li>
-            <?php endif; ?>
+          <?php if ($perfil->getTelefone() !== ''): ?>
+            <li>
+              <p><i class="fa-solid fa-phone"></i><?= htmlspecialchars($perfil->getTelefone(), ENT_QUOTES, 'UTF-8') ?></p>
+            </li>
+          <?php endif; ?>
         </ul>
-    <?php endif; ?>
-</section>
+      <?php endif; ?>
+    </section>
+
     <hr class="divider">
 
     <!-- Formação Acadêmica -->
     <div>
       <h2 class="sidebar-block-title">Formação</h2>
-      <div class="item-block">
-        <p class="date">2013 - 2018</p>
-        <p class="title">Bachelor Degree in Computer Science</p>
-        <p class="subtitle">Institution Name</p>
-      </div>
+      <?php if (!empty($formacoes)): ?>
+        <?php foreach ($formacoes as $item): ?>
+          <?php
+          if (is_array($item)) {
+            $cursoItem = $item['nome_curso'] ?? $item['curso'] ?? '';
+            $nivelItem = $item['nivel'] ?? '';
+            $especializacaoItem = $item['especializacao'] ?? '';
+            $instituicaoItem = $item['instituicao'] ?? '';
+          } else {
+            $cursoItem = method_exists($item, 'getNomeCurso') ? $item->getNomeCurso() : '';
+            $nivelItem = method_exists($item, 'getNivel') ? $item->getNivel() : '';
+            $especializacaoItem = method_exists($item, 'getEspecializacao') ? $item->getEspecializacao() : '';
+            $instituicaoItem = method_exists($item, 'getInstituicao') ? $item->getInstituicao() : '';
+          }
+          ?>
+          <div class="item-block">
+            <?php if ($cursoItem !== ''): ?>
+              <h3 class="title"><?= htmlspecialchars((string) $cursoItem, ENT_QUOTES, 'UTF-8') ?></h3>
+            <?php endif; ?>
+            <?php if ($nivelItem !== ''): ?>
+              <p class="subtitle"><?= htmlspecialchars((string) $nivelItem, ENT_QUOTES, 'UTF-8') ?></p>
+            <?php endif; ?>
+            <?php if ($instituicaoItem !== ''): ?>
+              <p class="subtitle"><?= htmlspecialchars((string) $instituicaoItem, ENT_QUOTES, 'UTF-8') ?></p>
+            <?php endif; ?>
+            <?php if ($especializacaoItem !== ''): ?>
+              <p class="subtitle"><?= htmlspecialchars((string) $especializacaoItem, ENT_QUOTES, 'UTF-8') ?></p>
+            <?php endif; ?>
+          </div>
+        <?php endforeach; ?>
+      <?php else: ?>
+        <div class="item-block">
+          <h3 class="title">Sistemas de Informação</h3>
+          <p class="subtitle">UNIPAM</p>
+          <p class="subtitle">Graduação</p>
+          <p class="subtitle">Bacharel</p>
+        </div>
+      <?php endif; ?>
     </div>
 
     <hr class="divider">
@@ -85,18 +139,34 @@ $telefone = $telefone ?? '';
     <div>
       <h2 class="sidebar-block-title">Idiomas</h2>
       <div class="languages-container">
-        <div class="lang-item">
-          <span>English</span>
-          <div class="progress-bar-bg">
-            <div class="progress-bar-fill" style="width: 100%;"></div>
+        <?php if (!empty($idiomas)): ?>
+          <?php foreach ($idiomas as $item): ?>
+            <?php
+            $idiomaNome = is_array($item) ? ($item['nome_idioma'] ?? '') : $item->getNomeIdioma();
+            $idiomaNivel = is_array($item) ? ($item['nivel_idioma'] ?? 0) : $item->getNivelIdioma();
+            $nivel_idioma = max(0, min(100, (int) preg_replace('/\D/', '', (string) $idiomaNivel)));
+            ?>
+            <div class="lang-item">
+              <span><?= htmlspecialchars((string) $idiomaNome, ENT_QUOTES, 'UTF-8') ?></span>
+              <div class="progress-bar-bg">
+                <div class="progress-bar-fill" style="width: <?= $nivel_idioma ?>%;"></div>
+              </div>
+            </div>
+          <?php endforeach; ?>
+        <?php else: ?>
+          <div class="lang-item">
+            <span>Inglês</span>
+            <div class="progress-bar-bg">
+              <div class="progress-bar-fill" style="width: 100%;"></div>
+            </div>
           </div>
-        </div>
-        <div class="lang-item">
-          <span>Spanish</span>
-          <div class="progress-bar-bg">
-            <div class="progress-bar-fill" style="width: 70%;"></div>
+          <div class="lang-item">
+            <span>Espanhol</span>
+            <div class="progress-bar-bg">
+              <div class="progress-bar-fill" style="width: 70%;"></div>
+            </div>
           </div>
-        </div>
+        <?php endif; ?>
       </div>
     </div>
   </aside>
@@ -117,78 +187,118 @@ $telefone = $telefone ?? '';
       <h2 class="section-title">Experiência</h2>
       <div class="timeline">
 
-        <div class="timeline-item">
-          <div class="timeline-date">
-            2020 - Present
-            <span>Company</span>
+        <?php if (!empty($experiencias)): ?>
+          <?php foreach ($experiencias as $exp): ?>
+            <?php
+            if (is_array($exp)) {
+              $periodo = trim((string) ($exp['periodo'] ?? ''));
+              $empresa = trim((string) ($exp['empresa'] ?? ''));
+              $cargo = trim((string) ($exp['cargo'] ?? ''));
+              $desc = trim((string) ($exp['descricao_cargo'] ?? $exp['descricao'] ?? ''));
+            } else {
+              $periodo = trim($exp->getPeriodo());
+              $empresa = trim($exp->getEmpresa());
+              $cargo = trim($exp->getCargo());
+              $desc = trim($exp->getDescricao());
+            }
+            ?>
+            <div class="timeline-item">
+              <div class="timeline-date">
+                <?php if ($periodo !== ''): ?>
+                  <span class="period"><?= nl2br(htmlspecialchars($periodo, ENT_QUOTES, 'UTF-8')) ?></span>
+                <?php endif; ?>
+                <?php if ($empresa !== ''): ?>
+                  <span class="company"><?= htmlspecialchars($empresa, ENT_QUOTES, 'UTF-8') ?></span>
+                <?php endif; ?>
+              </div>
+              <div class="timeline-details">
+                <?php if ($cargo !== ''): ?>
+                  <h3 class="role"><?= htmlspecialchars($cargo, ENT_QUOTES, 'UTF-8') ?></h3>
+                <?php endif; ?>
+                <?php if ($desc !== ''): ?>
+                  <p class="desc"><?= nl2br(htmlspecialchars($desc, ENT_QUOTES, 'UTF-8')) ?></p>
+                <?php endif; ?>
+              </div>
+            </div>
+          <?php endforeach; ?>
+        <?php else: ?>
+          <div class="timeline-item">
+            <div class="timeline-date">
+              <span class="period">2020 -<br>Present</span>
+              <span class="company">Company</span>
+            </div>
+            <div class="timeline-details">
+              <h3 class="role">UX/UI Designer</h3>
+              <p class="desc">Lorem ipsum dolor sit amet, consectetur adipisicing elit. Sed dolores aperiam tenetur
+                perferendis inventore ipsum temporibus iure quis enim officia.</p>
+            </div>
           </div>
-          <div class="timeline-details">
-            <h3 class="role">UX/UI Designer</h3>
-            <p class="desc">Lorem ipsum dolor sit amet, consectetur adipisicing elit. Sed dolores aperiam tenetur
-              perferendis inventore ipsum temporibus iure quis enim officia.</p>
-          </div>
-        </div>
 
-        <div class="timeline-item">
-          <div class="timeline-date">
-            2018 - 2020
-            <span>Company</span>
+          <div class="timeline-item">
+            <div class="timeline-date">
+              <span class="period">2018 - 2020</span>
+              <span class="company">Company</span>
+            </div>
+            <div class="timeline-details">
+              <h3 class="role">Junior UI Designer</h3>
+              <p class="desc">Lorem ipsum dolor sit amet consectetur adipisicing elit. Culpa atque quos corporis placeat
+                repellat provident.</p>
+            </div>
           </div>
-          <div class="timeline-details">
-            <h3 class="role">Junior UI Designer</h3>
-            <p class="desc">Lorem ipsum dolor sit amet consectetur adipisicing elit. Culpa atque quos corporis placeat
-              repellat provident.</p>
-          </div>
-        </div>
+        <?php endif; ?>
 
       </div>
     </section>
 
-    <!-- Habilidades Profissionais -->
-    <section class="content-block" id="skills">
+    <!-- Competências -->
+    <section class="content-block sobre-full-width" id="sobre-competencias">
       <h2 class="section-title">Competências</h2>
-      <div class="skills-list">
 
-        <div class="skill-item">
-          <span class="skill-name">HTML</span>
-          <div class="skill-bar">
-            <div class="skill-progress" style="width: 95%;"></div>
-          </div>
+      <?php if (!empty($competencias)): ?>
+        <div class="skills-grid">
+          <?php foreach ($competencias as $competencia): ?>
+            <?php
+            $tituloSkill = is_array($competencia)
+              ? ($competencia['titulo_competencia'] ?? $competencia['titulo'] ?? $competencia['nome'] ?? '')
+              : (method_exists($competencia, 'getTituloCompetencia') ? $competencia->getTituloCompetencia() : '');
+            ?>
+            <?php if (trim((string) $tituloSkill) !== ''): ?>
+              <div class="skill-card">
+                <div class="skill-header">
+                  <span class="skill-name"><?= htmlspecialchars((string) $tituloSkill, ENT_QUOTES, 'UTF-8') ?></span>
+                </div>
+              </div>
+            <?php endif; ?>
+          <?php endforeach; ?>
         </div>
+      <?php else: ?>
+        <?php
+        $competenciasExemplo = [
+          'PHP',
+          'Laravel',
+          'HTML',
+          'CSS',
+          'MySQL',
+          'Marketing',
+          'Gestão',
+        ];
+        ?>
+        <div class="skills-grid">
+          <?php foreach ($competenciasExemplo as $skill): ?>
+            <div class="skill-card">
+              <div class="skill-header">
+                <span class="skill-name"><?= htmlspecialchars($skill, ENT_QUOTES, 'UTF-8') ?></span>
+              </div>
+            </div>
+          <?php endforeach; ?>
+        </div>
+      <?php endif; ?>
 
-        <div class="skill-item">
-          <span class="skill-name">CSS</span>
-          <div class="skill-bar">
-            <div class="skill-progress" style="width: 80%;"></div>
-          </div>
-        </div>
-
-        <div class="skill-item">
-          <span class="skill-name">JavaScript</span>
-          <div class="skill-bar">
-            <div class="skill-progress" style="width: 85%;"></div>
-          </div>
-        </div>
-
-      </div>
-    </section>
-
-    <!-- Hobbies -->
-    <section class="content-block" style="margin-bottom: 0;">
-      <h2 class="section-title">Hobbies</h2>
-      <div class="hobbies-grid">
-        <div class="hobby-item">
-          <i class="fa-solid fa-utensils"></i>
-          <span>Cooking</span>
-        </div>
-        <div class="hobby-item">
-          <i class="fa-solid fa-plane"></i>
-          <span>Flying</span>
-        </div>
-        <div class="hobby-item">
-          <i class="fa-solid fa-book-open"></i>
-          <span>Reading</span>
-        </div>
+      <div class="sobre-ver-tudo-wrap">
+        <a href="index.php?action=sobre" class="btn-ver-tudo">
+          <span>Ver tudo sobre mim</span>
+          <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+        </a>
       </div>
     </section>
 
