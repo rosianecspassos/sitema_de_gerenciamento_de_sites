@@ -32,7 +32,7 @@ class RedesSociaisController
     public function store(): void
     {
         if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
-            header('Location: /htdocs/site_pessoal/index.php?resource=perfil');
+            header('Location: /htdocs/sgs/index.php?resource=perfil');
             exit;
         }
 
@@ -42,7 +42,7 @@ class RedesSociaisController
         $icone = trim($_POST['icone'] ?? '');
 
         if ($nome_socialmidia === '' || $link_pagina === '') {
-            $redirect = '/htdocs/site_pessoal/index.php?resource=redes_sociais&action=create';
+            $redirect = '/htdocs/sgs/index.php?resource=redes_sociais&action=create';
             if ($id !== null) {
                 $redirect .= '&id=' . $id;
             }
@@ -75,7 +75,7 @@ class RedesSociaisController
             $rede_social->atualizar();
         }
 
-        header('Location: /htdocs/site_pessoal/index.php?resource=perfil');
+        header('Location: /htdocs/sgs/index.php?resource=perfil');
         exit;
     }
 }

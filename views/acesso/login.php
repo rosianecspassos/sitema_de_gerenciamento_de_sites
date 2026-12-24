@@ -11,7 +11,7 @@ $emailAntigo = $emailAntigo ?? '';
     <title>Login | Painel de Gestão</title>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" href="/htdocs/site_pessoal/public/css/acesso.css">
+    <link rel="stylesheet" href="/htdocs/sgs/public/css/acesso.css">
 </head>
 
 <body>
@@ -31,7 +31,7 @@ $emailAntigo = $emailAntigo ?? '';
                 </div>
             <?php endif; ?>
 
-            <form action="/htdocs/site_pessoal/index.php?resource=login&action=auth" method="POST" class="login-form">
+            <form action="/htdocs/sgs/index.php?resource=login&action=auth" method="POST" class="login-form">
                 <div class="form-group">
                     <label for="email">E-mail</label>
                     <div class="input-icon-wrap">
@@ -57,7 +57,7 @@ $emailAntigo = $emailAntigo ?? '';
             </form>
 
             <footer class="login-footer">
-                <a href="/htdocs/site_pessoal/index.php?resource=perfil" class="login-back-link">
+                <a href="/htdocs/sgs/index.php?resource=perfil" class="login-back-link">
                     <i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Voltar ao currículo
                 </a>
             </footer>

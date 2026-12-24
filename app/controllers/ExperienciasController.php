@@ -42,7 +42,7 @@ class ExperienciasController
     public function store(): void
     {
         if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
-            header('Location: /htdocs/site_pessoal/index.php?resource=experiencias');
+            header('Location: /htdocs/sgs/index.php?resource=experiencias');
             exit;
         }
 
@@ -66,7 +66,7 @@ class ExperienciasController
 
         $experiencia->salvar();
 
-        header('Location: /htdocs/site_pessoal/index.php?resource=perfil');
+        header('Location: /htdocs/sgs/index.php?resource=perfil');
         exit;
     }
 }

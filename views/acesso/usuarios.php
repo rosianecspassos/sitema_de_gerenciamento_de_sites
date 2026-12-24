@@ -12,7 +12,7 @@ $usuarios = $usuarios ?? [];
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" rel="stylesheet"
     integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
-  <link rel="stylesheet" href="/htdocs/site_pessoal/public/css/form.css">
+  <link rel="stylesheet" href="/htdocs/sgs/public/css/form.css">
 </head>
 
 <body>
@@ -25,10 +25,10 @@ $usuarios = $usuarios ?? [];
     </header>
 
     <div class="form-actions" style="margin-bottom: 16px;">
-      <a href="/htdocs/site_pessoal/index.php?resource=dashboard" class="btn-form-secondary">
+      <a href="/htdocs/sgs/index.php?resource=dashboard" class="btn-form-secondary">
         <i class="fa-solid fa-arrow-left"></i> Voltar
       </a>
-      <a href="/htdocs/site_pessoal/index.php?resource=usuarios&action=create" class="btn-form-primary">
+      <a href="/htdocs/sgs/index.php?resource=usuarios&action=create" class="btn-form-primary">
         <i class="fa-solid fa-user-plus"></i> Novo Usuário
       </a>
     </div>
@@ -54,12 +54,12 @@ $usuarios = $usuarios ?? [];
               <td><?= htmlspecialchars($usuario->getEmailUser(), ENT_QUOTES, 'UTF-8') ?></td>
               <td>
                 <?php if ($usuarioId !== null): ?>
-                  <a href="/htdocs/site_pessoal/index.php?resource=usuarios&action=create&id=<?= (int) $usuarioId ?>"
+                  <a href="/htdocs/sgs/index.php?resource=usuarios&action=create&id=<?= (int) $usuarioId ?>"
                     class="btn-form-secondary">
                     <i class="fa-solid fa-pen"></i> Editar
                   </a>
 
-                  <form action="/htdocs/site_pessoal/index.php?resource=usuarios&action=delete" method="POST"
+                  <form action="/htdocs/sgs/index.php?resource=usuarios&action=delete" method="POST"
                     style="display:inline;" onsubmit="return confirm('Deseja realmente excluir este usuário?');">
                     <input type="hidden" name="id" value="<?= (int) $usuarioId ?>">
                     <button type="submit" class="btn-form-secondary">

@@ -12,7 +12,7 @@
   <script type="module" src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js"
     integrity="sha384-+PW0IDVGGwmpaBQvcXY+W0BcpHpITFB3dSfSoGvDdHtLbrLpSbpGcvtQRM/BJpz+"
     crossorigin="anonymous"></script>
-  <link rel="stylesheet" href="/htdocs/site_pessoal/public/css/form.css">
+  <link rel="stylesheet" href="/htdocs/sgs/public/css/form.css">
 
 </head>
 
@@ -57,7 +57,7 @@
       <span class="form-intro-line" aria-hidden="true"></span>
     </header>
 
-    <form action="/htdocs/site_pessoal/index.php?resource=redes_sociais&action=store" method="POST"
+    <form action="/htdocs/sgs/index.php?resource=redes_sociais&action=store" method="POST"
       class="social-form-card">
       <?php if (!empty($id)): ?>
         <input type="hidden" name="id" value="<?= htmlspecialchars((string) $id, ENT_QUOTES, 'UTF-8') ?>">
@@ -118,7 +118,7 @@
       </div>
 
       <div class="form-actions">
-        <a href="/htdocs/site_pessoal/index.php?resource=perfil" class="btn-form-secondary">
+        <a href="/htdocs/sgs/index.php?resource=perfil" class="btn-form-secondary">
           <i class="fa-solid fa-arrow-left"></i> Voltar
         </a>
         <button type="submit" class="btn-form-primary">

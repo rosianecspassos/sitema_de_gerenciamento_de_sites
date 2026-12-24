@@ -35,7 +35,7 @@ class UsuariosController
     public function store(): void
     {
         if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
-            header('Location: /htdocs/site_pessoal/index.php?resource=usuarios');
+            header('Location: /htdocs/sgs/index.php?resource=usuarios');
             exit;
         }
 
@@ -45,7 +45,7 @@ class UsuariosController
         $senhaDigitada = (string) ($_POST['senha_hash'] ?? '');
 
         if ($nome_usuario === '' || $email === '' || ($id === null && $senhaDigitada === '')) {
-            $redirect = '/htdocs/site_pessoal/index.php?resource=usuarios&action=create';
+            $redirect = '/htdocs/sgs/index.php?resource=usuarios&action=create';
             if ($id !== null) {
                 $redirect .= '&id=' . $id;
             }
@@ -70,14 +70,14 @@ class UsuariosController
 
         $usuario->salvar();
 
-        header('Location: /htdocs/site_pessoal/index.php?resource=usuarios');
+        header('Location: /htdocs/sgs/index.php?resource=usuarios');
         exit;
     }
 
     public function delete(): void
     {
         if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
-            header('Location: /htdocs/site_pessoal/index.php?resource=usuarios');
+            header('Location: /htdocs/sgs/index.php?resource=usuarios');
             exit;
         }
 
@@ -87,7 +87,7 @@ class UsuariosController
             Usuario::excluirPorId($id);
         }
 
-        header('Location: /htdocs/site_pessoal/index.php?resource=usuarios');
+        header('Location: /htdocs/sgs/index.php?resource=usuarios');
         exit;
     }
 }

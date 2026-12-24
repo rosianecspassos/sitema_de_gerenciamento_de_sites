@@ -25,7 +25,7 @@ class LoginController
     public function auth(): void
     {
         if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
-            header('Location: /htdocs/site_pessoal/index.php?resource=login');
+            header('Location: /htdocs/sgs/index.php?resource=login');
             exit;
         }
 
@@ -39,7 +39,7 @@ class LoginController
         if ($email === '' || $senha === '') {
             $_SESSION['login_erro'] = 'Preencha e-mail e senha.';
             $_SESSION['login_email'] = $email;
-            header('Location: /htdocs/site_pessoal/index.php?resource=login');
+            header('Location: /htdocs/sgs/index.php?resource=login');
             exit;
         }
 
@@ -53,7 +53,7 @@ class LoginController
         if (!$usuario || !password_verify($senha, (string) ($usuario['senha_hash'] ?? ''))) {
             $_SESSION['login_erro'] = 'E-mail ou senha inválidos.';
             $_SESSION['login_email'] = $email;
-            header('Location: /htdocs/site_pessoal/index.php?resource=login');
+            header('Location: /htdocs/sgs/index.php?resource=login');
             exit;
         }
 
@@ -62,7 +62,7 @@ class LoginController
         $_SESSION['usuario_nome'] = (string) $usuario['nome_usuario'];
         $_SESSION['usuario_email'] = (string) $usuario['email'];
 
-        header('Location: /htdocs/site_pessoal/index.php?resource=dashboard');
+        header('Location: /htdocs/sgs/index.php?resource=dashboard');
         exit;
     }
 
@@ -75,7 +75,7 @@ class LoginController
         $_SESSION = [];
         session_destroy();
 
-        header('Location: /htdocs/site_pessoal/index.php?resource=login');
+        header('Location: /htdocs/sgs/index.php?resource=login');
         exit;
     }
 }

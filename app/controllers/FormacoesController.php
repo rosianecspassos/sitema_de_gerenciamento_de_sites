@@ -46,7 +46,7 @@ class FormacoesController
     public function store(): void
     {
         if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
-            header('Location: /htdocs/site_pessoal/index.php?resource=formacoes');
+            header('Location: /htdocs/sgs/index.php?resource=formacoes');
             exit;
         }
 
@@ -57,7 +57,7 @@ class FormacoesController
         $especializacao = trim($_POST['especializacao'] ?? '');
 
         if ($nome_curso === '' || $instituicao === '') {
-            header('Location: /htdocs/site_pessoal/index.php?resource=formacoes&action=create');
+            header('Location: /htdocs/sgs/index.php?resource=formacoes&action=create');
             exit;
         }
 
@@ -79,7 +79,7 @@ class FormacoesController
             $formacao->atualizar();
         }
 
-        header('Location: /htdocs/site_pessoal/index.php?resource=perfil');
+        header('Location: /htdocs/sgs/index.php?resource=perfil');
         exit;
     }
 }

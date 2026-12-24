@@ -13,7 +13,7 @@ use app\models\RedeSocial;
 
 class PerfilController
 {
-    private const FOTO_PADRAO = '/htdocs/site_pessoal/public/img/rosiane.jpeg';
+    private const FOTO_PADRAO = '/htdocs/sgs/public/img/rosiane.jpeg';
 
     public function index(): void
     {
@@ -80,7 +80,7 @@ public function create(): void
                 $destinoFisico = $diretorioDestino . '/' . $nomeArquivo;
 
                 if (move_uploaded_file($_FILES['foto']['tmp_name'], $destinoFisico)) {
-                    $caminhoFoto = '/htdocs/site_pessoal/public/img/' . $nomeArquivo;
+                    $caminhoFoto = '/htdocs/sgs/public/img/' . $nomeArquivo;
                 }
             }
         }

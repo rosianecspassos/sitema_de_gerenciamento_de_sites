@@ -38,7 +38,7 @@ class ProjetosController
     public function store(): void
     {
         if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
-            header('Location: /htdocs/site_pessoal/index.php?resource=projetos');
+            header('Location: /htdocs/sgs/index.php?resource=projetos');
             exit;
         }
 
@@ -68,7 +68,7 @@ class ProjetosController
                 $destinoFisico = $diretorioDestino . '/' . $nomeArquivo;
 
                 if (move_uploaded_file($_FILES['imagem']['tmp_name'], $destinoFisico)) {
-                    $caminhoImagem = '/htdocs/site_pessoal/public/img/projetos/' . $nomeArquivo;
+                    $caminhoImagem = '/htdocs/sgs/public/img/projetos/' . $nomeArquivo;
                 }
             }
         }
@@ -92,7 +92,7 @@ class ProjetosController
             $projeto->atualizar();
         }
 
-        header('Location: /htdocs/site_pessoal/index.php?resource=projetos');
+        header('Location: /htdocs/sgs/index.php?resource=projetos');
         exit;
     }
 }

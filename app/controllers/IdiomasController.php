@@ -40,7 +40,7 @@ class IdiomasController
     public function store(): void
     {
         if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
-            header('Location: /htdocs/site_pessoal/index.php?resource=idiomas');
+            header('Location: /htdocs/sgs/index.php?resource=idiomas');
             exit;
         }
 
@@ -60,7 +60,7 @@ class IdiomasController
 
         $idioma->salvar();
 
-        header('Location: /htdocs/site_pessoal/index.php?resource=perfil');
+        header('Location: /htdocs/sgs/index.php?resource=perfil');
         exit;
     }
 }
