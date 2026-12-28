@@ -161,4 +161,11 @@ class Projeto
 
         return $projetos;
     }
+public static function excluir(int $id): bool
+    {
+        $pdo = Conexao::getInstancia();
+
+        $stmt = $pdo->prepare('DELETE FROM projetos WHERE id = :id');
+        return $stmt->execute([':id' => $id]);
+    }
 }

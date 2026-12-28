@@ -153,6 +153,17 @@ class Experiencia
 
         return $experiencias;
     }
+
+public static function excluir(int $id): bool
+    {
+        $pdo = Conexao::getInstancia();
+
+        $stmt = $pdo->prepare('DELETE FROM experiencias WHERE id = :id');
+        return $stmt->execute([':id' => $id]);
+    }
+
+
+
 }
 
 

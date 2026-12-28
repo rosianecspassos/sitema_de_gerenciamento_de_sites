@@ -33,8 +33,8 @@
             <span class="form-intro-line" aria-hidden="true"></span>
         </header>
 
-        <form action="/htdocs/sgs/index.php?resource=projetos&action=store" method="POST"
-            enctype="multipart/form-data" class="projeto-form-card">
+        <form action="/htdocs/sgs/index.php?resource=projetos&action=store" method="POST" enctype="multipart/form-data"
+            class="projeto-form-card">
             <?php if (!empty($id)): ?>
                 <input type="hidden" name="id" value="<?= htmlspecialchars((string) $id, ENT_QUOTES, 'UTF-8') ?>">
             <?php endif; ?>
@@ -89,6 +89,9 @@
             <div class="form-actions">
                 <a href="/htdocs/sgs/index.php?resource=perfil" class="btn-form-secondary">
                     <i class="fa-solid fa-arrow-left"></i> Voltar
+                </a>
+                <a href="/htdocs/sgs/index.php?resource=projetos&action=admin" class="btn-form-secondary">
+                    <i class="fa-solid fa-list"></i> Editar
                 </a>
                 <button type="submit" class="btn-form-primary">
                     <i class="fa-solid fa-floppy-disk"></i> Salvar Projeto

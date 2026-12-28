@@ -17,6 +17,15 @@ class ExperienciasController
         require __DIR__ . '/../../views/templates/home.php';
     }
 
+    public function admin(): void
+    {
+        $this->exigirAutenticacao();
+
+        $experiencias = Experiencia::listarTodos();
+
+        require __DIR__ . '/../../views/acesso/experiencias.php';
+    }
+
     public function sobre(): void
     {
         $perfil = Perfil::buscarPrincipal();
@@ -27,8 +36,12 @@ class ExperienciasController
 
     public function create(): void
     {
+        $this->exigirAutenticacao();
+
         $id = isset($_GET['id']) && $_GET['id'] !== '' ? (int) $_GET['id'] : null;
-        $experiencia = $id !== null ? Experiencia::buscarPorId($id) : null;
+        $experiencia = ($id !== null && method_exists(Experiencia::class, 'buscarPorId'))
+            ? Experiencia::buscarPorId($id)
+            : null;
 
         $id              = $experiencia?->getId() ?? '';
         $cargo           = $experiencia?->getCargo() ?? '';
@@ -41,8 +54,10 @@ class ExperienciasController
 
     public function store(): void
     {
+        $this->exigirAutenticacao();
+
         if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
-            header('Location: /htdocs/sgs/index.php?resource=experiencias');
+            header('Location: /htdocs/sgs/index.php?resource=experiencias&action=admin');
             exit;
         }
 
@@ -66,7 +81,37 @@ class ExperienciasController
 
         $experiencia->salvar();
 
-        header('Location: /htdocs/sgs/index.php?resource=perfil');
+        header('Location: /htdocs/sgs/index.php?resource=experiencias&action=admin');
         exit;
+    }
+
+    public function delete(): void
+    {
+        $this->exigirAutenticacao();
+
+        if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+            header('Location: /htdocs/sgs/index.php?resource=experiencias&action=admin');
+            exit;
+        }
+
+        $id = isset($_POST['id']) ? (int) $_POST['id'] : 0;
+        if ($id > 0 && method_exists(Experiencia::class, 'excluir')) {
+            Experiencia::excluir($id);
+        }
+
+        header('Location: /htdocs/sgs/index.php?resource=experiencias&action=admin');
+        exit;
+    }
+
+    private function exigirAutenticacao(): void
+    {
+        if (session_status() === PHP_SESSION_NONE) {
+            session_start();
+        }
+
+        if (empty($_SESSION['usuario_id'])) {
+            header('Location: /htdocs/sgs/index.php?resource=login');
+            exit;
+        }
     }
 }

@@ -16,8 +16,19 @@ class ProjetosController
         require __DIR__ . '/../../views/templates/projetos.php';
     }
 
+    public function admin(): void
+    {
+        $this->exigirAutenticacao();
+
+        $projetos = Projeto::listarTodos();
+
+        require __DIR__ . '/../../views/acesso/projetos.php';
+    }
+
     public function create(): void
     {
+        $this->exigirAutenticacao();
+
         $id = isset($_GET['id']) && $_GET['id'] !== '' ? (int) $_GET['id'] : null;
         $projeto = null;
 
@@ -37,8 +48,10 @@ class ProjetosController
 
     public function store(): void
     {
+        $this->exigirAutenticacao();
+
         if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
-            header('Location: /htdocs/sgs/index.php?resource=projetos');
+            header('Location: /htdocs/sgs/index.php?resource=projetos&action=admin');
             exit;
         }
 
@@ -92,9 +105,47 @@ class ProjetosController
             $projeto->atualizar();
         }
 
-        header('Location: /htdocs/sgs/index.php?resource=projetos');
+        header('Location: /htdocs/sgs/index.php?resource=projetos&action=admin');
         exit;
     }
+
+    public function delete(): void
+    {
+        $this->exigirAutenticacao();
+
+        if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+            header('Location: /htdocs/sgs/index.php?resource=projetos&action=admin');
+            exit;
+        }
+
+        $id = isset($_POST['id']) ? (int) $_POST['id'] : 0;
+        if ($id > 0) {
+            $projeto = method_exists(Projeto::class, 'buscarPorId') ? Projeto::buscarPorId($id) : null;
+            $imagem = $projeto?->getImagem() ?? '';
+
+            Projeto::excluir($id);
+
+            if ($imagem !== '' && str_starts_with($imagem, '/htdocs/sgs/public/img/projetos/')) {
+                $arquivoFisico = __DIR__ . '/../../' . ltrim(str_replace('/htdocs/sgs/', '', $imagem), '/');
+                if (is_file($arquivoFisico)) {
+                    @unlink($arquivoFisico);
+                }
+            }
+        }
+
+        header('Location: /htdocs/sgs/index.php?resource=projetos&action=admin');
+        exit;
+    }
+
+    private function exigirAutenticacao(): void
+    {
+        if (session_status() === PHP_SESSION_NONE) {
+            session_start();
+        }
+
+        if (empty($_SESSION['usuario_id'])) {
+            header('Location: /htdocs/sgs/index.php?resource=login');
+            exit;
+        }
+    }
 }
-
-

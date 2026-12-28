@@ -123,6 +123,8 @@ switch ($recurso) {
         <?php
         break;
 
+    //Rotas 
+
     case 'cursos':
         $controller = new CursosController();
         match ($acao) {
@@ -144,18 +146,26 @@ switch ($recurso) {
     case 'experiencias':
         $controller = new ExperienciasController();
         match ($acao) {
+            'admin' => $controller->admin(),
+            'sobre' => $controller->sobre(),
             'create' => $controller->create(),
             'store' => $controller->store(),
-            default => $controller->create(),
+            'delete' => $controller->delete(),
+            'index' => $controller->index(),
+            default => $controller->index(),
         };
         break;
 
     case 'formacoes':
         $controller = new FormacoesController();
         match ($acao) {
+            'admin' => $controller->admin(),
+            'sobre' => $controller->sobre(),
             'create' => $controller->create(),
             'store' => $controller->store(),
-            default => $controller->create(),
+            'delete' => $controller->delete(),
+            'index' => $controller->index(),
+            default => $controller->index(),
         };
         break;
 
@@ -181,8 +191,10 @@ switch ($recurso) {
     case 'projetos':
         $controller = new ProjetosController();
         match ($acao) {
+            'admin' => $controller->admin(),
             'create' => $controller->create(),
             'store' => $controller->store(),
+            'delete' => $controller->delete(),
             'index' => $controller->index(),
             default => $controller->index(),
         };
@@ -218,6 +230,7 @@ switch ($recurso) {
         match ($acao) {
             'create' => $controller->create(),
             'store' => $controller->store(),
+            'delete' => $controller->delete(),
             'index' => $controller->index(),
             default => $controller->index(),
         };

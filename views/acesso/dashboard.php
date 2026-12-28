@@ -94,7 +94,7 @@
                     </div>
                 </a>
 
-                <a href="/htdocs/sgs/index.php?resource=projetos" class="dash-card">
+                <a href="/htdocs/sgs/index.php?resource=projetos&action=admin" class="dash-card">
                     <div class="dash-icon"><i class="fa-solid fa-layer-group"></i></div>
                     <div class="dash-info">
                         <h3>Listar Projetos</h3>

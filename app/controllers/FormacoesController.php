@@ -17,6 +17,15 @@ class FormacoesController
         require __DIR__ . '/../../views/templates/home.php';
     }
 
+        public function admin(): void
+    {
+        $this->exigirAutenticacao();
+
+        $formacoes = Formacao::listarTodos();
+
+        require __DIR__ . '/../../views/acesso/formacoes.php';
+    }
+
     public function sobre(): void
     {
         $perfil = Perfil::buscarPrincipal();
@@ -27,6 +36,8 @@ class FormacoesController
 
     public function create(): void
     {
+        $this->exigirAutenticacao();
+
         $id = isset($_GET['id']) && $_GET['id'] !== '' ? (int) $_GET['id'] : null;
         $formacao = null;
 
@@ -45,6 +56,9 @@ class FormacoesController
 
     public function store(): void
     {
+
+        $this->exigirAutenticacao();
+
         if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
             header('Location: /htdocs/sgs/index.php?resource=formacoes');
             exit;
@@ -82,4 +96,36 @@ class FormacoesController
         header('Location: /htdocs/sgs/index.php?resource=perfil');
         exit;
     }
+
+     public function delete(): void
+    {
+        $this->exigirAutenticacao();
+
+        if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+            header('Location: /htdocs/sgs/index.php?resource=formacoes&action=admin');
+            exit;
+        }
+
+        $id = isset($_POST['id']) ? (int) $_POST['id'] : 0;
+        if ($id > 0 && method_exists(Formacao::class, 'excluir')) {
+            Formacao::excluir($id);
+        }
+
+        header('Location: /htdocs/sgs/index.php?resource=formacoes&action=admin');
+        exit;
+    }
+
+    private function exigirAutenticacao(): void
+    {
+        if (session_status() === PHP_SESSION_NONE) {
+            session_start();
+        }
+
+        if (empty($_SESSION['usuario_id'])) {
+            header('Location: /htdocs/sgs/index.php?resource=login');
+            exit;
+        }
+    }
+
+
 }

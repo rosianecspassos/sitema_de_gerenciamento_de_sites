@@ -26,7 +26,7 @@
 
   <main class="main-content form-page">
     <header class="form-intro">
-      <span class="form-eyebrow">MINNHAS EXPERIÊNCIAS</span>
+      <span class="form-eyebrow">MINHAS EXPERIÊNCIAS</span>
       <h1><?= !empty($id) ? 'Editar Experiência' : 'Cadastrar Experiência' ?></h1>
       <p>Experiência Profissional</p>
       <span class="form-intro-line" aria-hidden="true"></span>
@@ -70,6 +70,9 @@
       <div class="form-actions">
         <a href="/htdocs/sgs/index.php?resource=perfil" class="btn-form-secondary">
           <i class="fa-solid fa-arrow-left"></i> Voltar
+        </a>
+        <a href="/htdocs/sgs/index.php?resource=experiencias&action=admin" class="btn-form-secondary">
+          <i class="fa-solid fa-list"></i> Editar
         </a>
         <button type="submit" class="btn-form-primary">
           <i class="fa-solid fa-floppy-disk"></i> Salvar

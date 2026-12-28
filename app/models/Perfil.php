@@ -137,6 +137,37 @@ class Perfil
         );
     }
 
+public static function buscarPorId(int $id): ?self
+    {
+        $pdo = Conexao::getInstancia();
+
+        $stmt = $pdo->prepare('SELECT * FROM perfis WHERE id = :id LIMIT 1');
+        $stmt->execute([':id' => $id]);
+        $dados = $stmt->fetch(PDO::FETCH_ASSOC);
+
+        if (!$dados) {
+            return null;
+        }
+
+        return new self(
+            (string) ($dados['nome'] ?? ''),
+            (string) ($dados['titulo'] ?? ''),
+            (string) ($dados['resumo'] ?? ''),
+            (string) ($dados['fotoPerfil'] ?? ''),
+            (string) ($dados['email'] ?? ''),
+            (string) ($dados['telefone'] ?? ''),
+            isset($dados['id']) ? (int) $dados['id'] : null
+        );
+    }
+
+    public static function excluir(int $id): bool
+    {
+        $pdo = Conexao::getInstancia();
+
+        $stmt = $pdo->prepare('DELETE FROM perfis WHERE id = :id');
+        return $stmt->execute([':id' => $id]);
+    }
+
     /** @return Formacao[] */
     public function getFormacoes(): array
     {

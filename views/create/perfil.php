@@ -42,23 +42,23 @@
       <span class="form-intro-line" aria-hidden="true"></span>
     </header>
 
-    <form action="/htdocs/sgs/index.php?resource=perfil&action=store" method="POST"
-      enctype="multipart/form-data" class="perfil-form-card">
+    <form action="/htdocs/sgs/index.php?resource=perfil&action=store" method="POST" enctype="multipart/form-data"
+      class="perfil-form-card">
       <?php if (!empty($id)): ?>
         <input type="hidden" name="id" value="<?= htmlspecialchars((string) $id, ENT_QUOTES, 'UTF-8') ?>">
       <?php endif; ?>
 
 
-        <div class="form-group form-group-full">
-          <label for="foto">Foto de perfil</label>
-          <input type="file" id="foto" name="foto" accept="image/jpeg,image/png,image/webp,image/gif">
-          <?php if (!empty($fotoPerfil)): ?>
-            <div class="foto-atual-preview">
-              <img src="<?= htmlspecialchars((string) $fotoPerfil, ENT_QUOTES, 'UTF-8') ?>" alt="Foto de perfil atual">
-              <span>Foto atual carregada. Envie um novo arquivo apenas se quiser substituir.</span>
-            </div>
-          <?php endif; ?>
-        </div>
+      <div class="form-group form-group-full">
+        <label for="foto">Foto de perfil</label>
+        <input type="file" id="foto" name="foto" accept="image/jpeg,image/png,image/webp,image/gif">
+        <?php if (!empty($fotoPerfil)): ?>
+          <div class="foto-atual-preview">
+            <img src="<?= htmlspecialchars((string) $fotoPerfil, ENT_QUOTES, 'UTF-8') ?>" alt="Foto de perfil atual">
+            <span>Foto atual carregada. Envie um novo arquivo apenas se quiser substituir.</span>
+          </div>
+        <?php endif; ?>
+      </div>
 
       <div class="form-grid">
         <div class="form-group">
@@ -104,14 +104,31 @@
       </div>
 
       <div class="form-actions">
-        <a href="index.php?resource=perfil" class="btn-form-secondary">
+        <a href="/htdocs/sgs/index.php?resource=perfil" class="btn-form-secondary">
           <i class="fa-solid fa-arrow-left"></i> Voltar
         </a>
+        <?php if (!empty($id)): ?>
+          <a href="/htdocs/sgs/index.php?resource=perfil&action=create&id=<?= (int) $id ?>"
+            class="btn-form-secondary">
+            <i class="fa-solid fa-pen"></i> Alterar
+          </a>
+        <?php endif; ?>
         <button type="submit" class="btn-form-primary">
           <i class="fa-solid fa-floppy-disk"></i> Salvar Perfil
         </button>
       </div>
     </form>
+
+    <?php if (!empty($id)): ?>
+      <form action="/htdocs/sgs/index.php?resource=perfil&action=delete" method="POST"
+        style="margin-top: 12px;"
+        onsubmit="return confirm('Deseja realmente excluir este perfil?');">
+        <input type="hidden" name="id" value="<?= (int) $id ?>">
+        <button type="submit" class="btn-form-secondary">
+          <i class="fa-solid fa-trash"></i> Excluir Perfil
+        </button>
+      </form>
+    <?php endif; ?>
     <!--Colocar um caminho ou algo do tipo para cadastro de formação, idiomas e competências-->
   </main>
 </body>

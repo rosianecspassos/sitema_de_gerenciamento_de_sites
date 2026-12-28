@@ -34,9 +34,11 @@ class PerfilController
 
         require __DIR__ . '/../../views/templates/home.php';
     }
-public function create(): void
+
+    public function create(): void
     {
-        $perfil = Perfil::buscarPrincipal();
+        $idParam = isset($_GET['id']) && $_GET['id'] !== '' ? (int) $_GET['id'] : null;
+        $perfil = $idParam !== null ? Perfil::buscarPorId($idParam) : Perfil::buscarPrincipal();
 
         $id = $perfil?->getId();
         $nome = $perfil?->getNome() ?? '';
@@ -52,18 +54,19 @@ public function create(): void
     public function store(): void
     {
         if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
-            header('Location: index.php?resource=perfil');
+            header('Location: /htdocs/sgs/index.php?resource=perfil');
             exit;
         }
 
+        $idPost = isset($_POST['id']) && $_POST['id'] !== '' ? (int) $_POST['id'] : null;
         $nome = trim($_POST['nome'] ?? '');
         $titulo = trim($_POST['titulo'] ?? '');
         $resumo = trim($_POST['resumo'] ?? '');
         $email = trim($_POST['email'] ?? '');
         $telefone = trim($_POST['telefone'] ?? '');
 
-        $perfilExistente = Perfil::buscarPrincipal();
-        $id = $perfilExistente?->getId();
+        $perfilExistente = $idPost !== null ? Perfil::buscarPorId($idPost) : Perfil::buscarPrincipal();
+        $id = $perfilExistente?->getId() ?? $idPost;
         $caminhoFoto = $perfilExistente?->getFotoPerfil() ?: self::FOTO_PADRAO;
 
         if (isset($_FILES['foto']) && $_FILES['foto']['error'] === UPLOAD_ERR_OK) {
@@ -97,8 +100,23 @@ public function create(): void
 
         $perfil->atualizar();
 
-        header('Location: index.php?resource=perfil');
+        header('Location: /htdocs/sgs/index.php?resource=perfil');
         exit;
     }
-   
+
+    public function delete(): void
+    {
+        if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+            header('Location: /htdocs/sgs/index.php?resource=perfil');
+            exit;
+        }
+
+        $id = isset($_POST['id']) ? (int) $_POST['id'] : 0;
+        if ($id > 0) {
+            Perfil::excluir($id);
+        }
+
+        header('Location: /htdocs/sgs/index.php?resource=perfil');
+        exit;
+    }
 }
