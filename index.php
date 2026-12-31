@@ -44,6 +44,8 @@ use app\controllers\LoginController;
 
 $recurso = $_GET['resource'] ?? $_GET['recurso'] ?? 'perfil';
 $acao = $_GET['action'] ?? 'index';
+$cssVersion = (string) @filemtime(BASE_PATH . '/public/css/style.css');
+$sobreCssVersion = (string) @filemtime(BASE_PATH . '/public/css/sobre.css');
 
 if ($acao === 'sobre') {
     $recurso = 'sobre';

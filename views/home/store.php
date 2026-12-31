@@ -15,12 +15,12 @@ $telefone = $telefone ?? '';
     <div class="profile-section">
       <?php if ($fotoPerfil !== ''): ?>
         <img src="<?= htmlspecialchars($fotoPerfil, ENT_QUOTES, 'UTF-8') ?>"
-          alt="<?= htmlspecialchars($nome !== '' ? $nome : 'Foto de perfil', ENT_QUOTES, 'UTF-8') ?>" class="avatar">
+          alt="<?= htmlspecialchars($nome !== '' ? $nome : 'Foto de perfil', ENT_QUOTES, 'UTF-8') ?>" class="avatar ">
       <?php else: ?>
         <img src="/htdocs/sgs/public/img/rosiane.jpeg"
           alt="<?= htmlspecialchars($nome !== '' ? $nome : 'Rosiane Passos', ENT_QUOTES, 'UTF-8') ?>" class="avatar">
       <?php endif; ?>
-      <h1 class="profile-name mt-5">
+      <h1 class="profile-name mt-2">
         <?= htmlspecialchars($nome !== '' ? $nome : 'Nome não informado', ENT_QUOTES, 'UTF-8') ?>
       </h1>
       <?php if ($titulo !== ''): ?>

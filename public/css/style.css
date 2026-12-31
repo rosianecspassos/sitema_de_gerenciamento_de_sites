@@ -116,14 +116,18 @@ body {
 }
 
 .avatar {
-  width: 116px;
-  height: 116px;
+  width: 250px !important;
+  max-width: none !important;
+  height: 250px !important;
   border-radius: 50%;
   object-fit: cover;
-  margin-bottom: 18px;
+  object-position: center 18%;
+  display: block;
+  margin: 0 auto 18px;
   border: 3px solid rgba(255, 255, 255, 0.28);
   box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18);
 }
+
 
 .profile-name {
   font-size: 1.22rem;
