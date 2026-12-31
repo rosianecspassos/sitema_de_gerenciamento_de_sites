@@ -9,21 +9,30 @@ use app\models\RedeSocial;
 
 class RedesSociaisController
 {
+    public function admin(): void
+    {
+        $this->exigirAutenticacao();
+
+        $redesSociais = RedeSocial::listarTodos();
+
+        require __DIR__ . '/../../views/acesso/redes_sociais.php';
+    }
+
     public function create(): void
     {
-        $id = isset($_GET['id']) && $_GET['id'] !== '' ? (int) $_GET['id'] : null;
-        $redesocial = null;
+        $this->exigirAutenticacao();
 
-        if ($id !== null && method_exists(RedeSocial::class, 'buscarPorId')) {
-            $redesocial = RedeSocial::buscarPorId($id);
-        }
+        $id = isset($_GET['id']) && $_GET['id'] !== '' ? (int) $_GET['id'] : null;
+        $redesocial = ($id !== null && method_exists(RedeSocial::class, 'buscarPorId'))
+            ? RedeSocial::buscarPorId($id)
+            : null;
 
         $perfil = Perfil::buscarPrincipal();
         $perfil_id = $perfil?->getId();
 
         $id = $redesocial?->getId() ?? '';
         $nome_socialmidia = $redesocial?->getNomeRedeSocial() ?? '';
-        $link_pagina  = $redesocial?->getUrl() ?? '';
+        $link_pagina = $redesocial?->getUrl() ?? '';
         $icone = $redesocial?->getIconeRedeSocial() ?? '';
 
         require __DIR__ . '/../../views/create/redesocial.php';
@@ -31,13 +40,15 @@ class RedesSociaisController
 
     public function store(): void
     {
+        $this->exigirAutenticacao();
+
         if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
-            header('Location: /htdocs/sgs/index.php?resource=perfil');
+            header('Location: /htdocs/sgs/index.php?resource=redes_sociais&action=admin');
             exit;
         }
 
         $id = isset($_POST['id']) && $_POST['id'] !== '' ? (int) $_POST['id'] : null;
-        $nome_socialmidia = trim($_POST['nome_socialmidia'] ?? $_POST['nome_socialmidia'] ?? '');
+        $nome_socialmidia = trim($_POST['nome_socialmidia'] ?? '');
         $link_pagina = trim($_POST['link_pagina'] ?? '');
         $icone = trim($_POST['icone'] ?? '');
 
@@ -75,7 +86,37 @@ class RedesSociaisController
             $rede_social->atualizar();
         }
 
-        header('Location: /htdocs/sgs/index.php?resource=perfil');
+        header('Location: /htdocs/sgs/index.php?resource=redes_sociais&action=admin');
         exit;
+    }
+
+    public function delete(): void
+    {
+        $this->exigirAutenticacao();
+
+        if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+            header('Location: /htdocs/sgs/index.php?resource=redes_sociais&action=admin');
+            exit;
+        }
+
+        $id = isset($_POST['id']) ? (int) $_POST['id'] : 0;
+        if ($id > 0 && method_exists(RedeSocial::class, 'excluir')) {
+            RedeSocial::excluir($id);
+        }
+
+        header('Location: /htdocs/sgs/index.php?resource=redes_sociais&action=admin');
+        exit;
+    }
+
+    private function exigirAutenticacao(): void
+    {
+        if (session_status() === PHP_SESSION_NONE) {
+            session_start();
+        }
+
+        if (empty($_SESSION['usuario_id'])) {
+            header('Location: /htdocs/sgs/index.php?resource=login');
+            exit;
+        }
     }
 }

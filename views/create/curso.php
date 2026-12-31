@@ -131,6 +131,9 @@
         <a href="/htdocs/sgs/index.php?resource=perfil" class="btn-form-secondary">
           <i class="fa-solid fa-arrow-left"></i> Voltar
         </a>
+         <a href="/htdocs/sgs/index.php?resource=cursos&action=admin" class="btn-form-secondary">
+          <i class="fa-solid fa-list"></i> Editar
+        </a>
         <button type="submit" class="btn-form-primary">
           <i class="fa-solid fa-floppy-disk"></i> Salvar
         </button>

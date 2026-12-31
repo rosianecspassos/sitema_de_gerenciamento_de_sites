@@ -16,15 +16,15 @@
 </head>
 <body>
   <?php
-  $id = $id ?? ($curso?->getId() ?? '');
-  $titulo_competencia= $titulo_competencia ?? ($competencia?->getTituloCompetencia() ?? '');
+  $id = $id ?? ($competencia?->getId() ?? '');
+  $titulo_competencia = $titulo_competencia ?? ($competencia?->getTituloCompetencia() ?? '');
   ?>
 
   <main class="main-content form-page">
     <header class="form-intro">
       <span class="form-eyebrow">COMPETÊNCIAS</span>
-      <h1><?= !empty($id) ? 'Editar Curso' : 'Cadastrar Curso' ?></h1>
-      <p>Informações de Skills</p>
+      <h1><?= !empty($id) ? 'Editar Competência' : 'Cadastrar Competência' ?></h1>
+      <p>Informações de Competências</p>
       <span class="form-intro-line" aria-hidden="true"></span>
     </header>
 
@@ -42,6 +42,9 @@
       <div class="form-actions">
         <a href="/htdocs/sgs/index.php?resource=perfil" class="btn-form-secondary">
           <i class="fa-solid fa-arrow-left"></i> Voltar
+        </a>
+         <a href="/htdocs/sgs/index.php?resource=competencias&action=admin" class="btn-form-secondary">
+          <i class="fa-solid fa-list"></i> Editar
         </a>
         <button type="submit" class="btn-form-primary">
           <i class="fa-solid fa-floppy-disk"></i> Salvar

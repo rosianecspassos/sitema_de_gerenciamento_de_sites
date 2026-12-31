@@ -13,7 +13,6 @@
     <link rel="stylesheet" href="public/css/projetos.css">
 </head>
 
-
 <body>
 
     <?php

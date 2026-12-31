@@ -17,6 +17,15 @@ class IdiomasController
         require __DIR__ . '/../../views/templates/home.php';
     }
 
+    public function admin(): void
+    {
+        $this->exigirAutenticacao();
+
+        $idiomas = Idioma::listarTodos();
+
+        require __DIR__ . '/../../views/acesso/idiomas.php';
+    }
+
     public function sobre(): void
     {
         $perfil = Perfil::buscarPrincipal();
@@ -27,8 +36,12 @@ class IdiomasController
 
     public function create(): void
     {
+        $this->exigirAutenticacao();
+
         $id = isset($_GET['id']) && $_GET['id'] !== '' ? (int) $_GET['id'] : null;
-        $idioma = $id !== null ? Idioma::buscarPorId($id) : null;
+        $idioma = ($id !== null && method_exists(Idioma::class, 'buscarPorId'))
+            ? Idioma::buscarPorId($id)
+            : null;
 
         $id = $idioma?->getId() ?? '';
         $nome_idioma = $idioma?->getNomeIdioma() ?? '';
@@ -39,8 +52,10 @@ class IdiomasController
 
     public function store(): void
     {
+        $this->exigirAutenticacao();
+
         if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
-            header('Location: /htdocs/sgs/index.php?resource=idiomas');
+            header('Location: /htdocs/sgs/index.php?resource=idiomas&action=admin');
             exit;
         }
 
@@ -58,9 +73,43 @@ class IdiomasController
             $id
         );
 
-        $idioma->salvar();
+        if (method_exists($idioma, 'salvar')) {
+            $idioma->salvar();
+        } elseif (method_exists($idioma, 'atualizar')) {
+            $idioma->atualizar();
+        }
 
-        header('Location: /htdocs/sgs/index.php?resource=perfil');
+        header('Location: /htdocs/sgs/index.php?resource=idiomas&action=admin');
         exit;
+    }
+
+    public function delete(): void
+    {
+        $this->exigirAutenticacao();
+
+        if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+            header('Location: /htdocs/sgs/index.php?resource=idiomas&action=admin');
+            exit;
+        }
+
+        $id = isset($_POST['id']) ? (int) $_POST['id'] : 0;
+        if ($id > 0 && method_exists(Idioma::class, 'excluir')) {
+            Idioma::excluir($id);
+        }
+
+        header('Location: /htdocs/sgs/index.php?resource=idiomas&action=admin');
+        exit;
+    }
+
+    private function exigirAutenticacao(): void
+    {
+        if (session_status() === PHP_SESSION_NONE) {
+            session_start();
+        }
+
+        if (empty($_SESSION['usuario_id'])) {
+            header('Location: /htdocs/sgs/index.php?resource=login');
+            exit;
+        }
     }
 }

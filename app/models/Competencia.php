@@ -97,4 +97,13 @@ class Competencia
 
         return $competencias;
     }
+public static function excluir(int $id): bool
+    {
+        $pdo = Conexao::getInstancia();
+
+        $stmt = $pdo->prepare('DELETE FROM competencias WHERE id = :id');
+        return $stmt->execute([':id' => $id]);
+    }
+
+
 }

@@ -88,35 +88,35 @@ switch ($recurso) {
         </head>
 
         <body>
-            <?php
-            $candidatosHeader = [
-                BASE_PATH . '/views/layouts/header.php',
-                BASE_PATH . '/layouts/header.php',
-            ];
-            foreach ($candidatosHeader as $headerPath) {
-                if (is_file($headerPath)) {
-                    include $headerPath;
-                    break;
-                }
+        <?php
+        $candidatosHeader = [
+            BASE_PATH . '/views/layouts/header.php',
+            BASE_PATH . '/layouts/header.php',
+        ];
+        foreach ($candidatosHeader as $headerPath) {
+            if (is_file($headerPath)) {
+                include $headerPath;
+                break;
             }
+        }
 
-            if ($conteudoSobre !== null) {
-                include $conteudoSobre;
-            } else {
-                echo '<main class="main-content sobre-page"><p class="empty-msg">Arquivo da view Sobre (store.php) não encontrado.</p></main>';
-            }
+        if ($conteudoSobre !== null) {
+            include $conteudoSobre;
+        } else {
+            echo '<main class="main-content sobre-page"><p class="empty-msg">Arquivo da view Sobre (store.php) não encontrado.</p></main>';
+        }
 
-            $candidatosFooter = [
-                BASE_PATH . '/views/layouts/footer.php',
-                BASE_PATH . '/layouts/footer.php',
-            ];
-            foreach ($candidatosFooter as $footerPath) {
-                if (is_file($footerPath)) {
-                    include $footerPath;
-                    break;
-                }
+        $candidatosFooter = [
+            BASE_PATH . '/views/layouts/footer.php',
+            BASE_PATH . '/layouts/footer.php',
+        ];
+        foreach ($candidatosFooter as $footerPath) {
+            if (is_file($footerPath)) {
+                include $footerPath;
+                break;
             }
-            ?>
+        }
+        ?>
         </body>
 
         </html>
@@ -128,18 +128,24 @@ switch ($recurso) {
     case 'cursos':
         $controller = new CursosController();
         match ($acao) {
+            'admin' => $controller->admin(),
             'create' => $controller->create(),
             'store' => $controller->store(),
-            default => header('Location: index.php?resource=sobre'),
+            'delete' => $controller->delete(),
+            'index' => $controller->admin(),
+            default => $controller->admin(),
         };
         break;
 
     case 'competencias':
         $controller = new CompetenciasController();
         match ($acao) {
+            'admin' => $controller->admin(),
             'create' => $controller->create(),
             'store' => $controller->store(),
-            default => $controller->create(),
+            'delete' => $controller->delete(),
+            'index' => $controller->admin(),
+            default => $controller->admin(),
         };
         break;
 
@@ -172,9 +178,13 @@ switch ($recurso) {
     case 'idiomas':
         $controller = new IdiomasController();
         match ($acao) {
+            'admin' => $controller->admin(),
+            'sobre' => $controller->sobre(),
             'create' => $controller->create(),
             'store' => $controller->store(),
-            default => $controller->create(),
+            'delete' => $controller->delete(),
+            'index' => $controller->index(),
+            default => $controller->index(),
         };
         break;
 
@@ -182,9 +192,12 @@ switch ($recurso) {
     case 'redessociais':
         $controller = new RedesSociaisController();
         match ($acao) {
+            'admin' => $controller->admin(),
             'create' => $controller->create(),
             'store' => $controller->store(),
-            default => $controller->create(),
+            'delete' => $controller->delete(),
+            'index' => $controller->admin(),
+            default => $controller->admin(),
         };
         break;
 

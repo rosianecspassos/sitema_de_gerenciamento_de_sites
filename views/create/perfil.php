@@ -73,12 +73,13 @@
             <option value="" <?= $titulo === '' ? 'selected' : '' ?> disabled>Selecione um título acadêmico</option>
             <?php if ($titulo !== '' && !in_array($titulo, $titulosAcademicos, true)): ?>
               <option value="<?= htmlspecialchars((string) $titulo, ENT_QUOTES, 'UTF-8') ?>" selected>
-                <?= htmlspecialchars((string) $titulo, ENT_QUOTES, 'UTF-8') ?>
+              <?= htmlspecialchars((string) $titulo, ENT_QUOTES, 'UTF-8') ?>
               </option>
             <?php endif; ?>
             <?php foreach ($titulosAcademicos as $opcaoTitulo): ?>
-              <option value="<?= htmlspecialchars($opcaoTitulo, ENT_QUOTES, 'UTF-8') ?>" <?= $titulo === $opcaoTitulo ? 'selected' : '' ?>>
-                <?= htmlspecialchars($opcaoTitulo, ENT_QUOTES, 'UTF-8') ?>
+              <option value="<?= htmlspecialchars($opcaoTitulo, ENT_QUOTES, 'UTF-8') ?>"
+              <?= $titulo === $opcaoTitulo ? 'selected' : '' ?>>
+              <?= htmlspecialchars($opcaoTitulo, ENT_QUOTES, 'UTF-8') ?>
               </option>
             <?php endforeach; ?>
           </select>
@@ -108,9 +109,8 @@
           <i class="fa-solid fa-arrow-left"></i> Voltar
         </a>
         <?php if (!empty($id)): ?>
-          <a href="/htdocs/sgs/index.php?resource=perfil&action=create&id=<?= (int) $id ?>"
-            class="btn-form-secondary">
-            <i class="fa-solid fa-pen"></i> Alterar
+          <a href="/htdocs/sgs/index.php?resource=perfil&action=create&id=<?= (int) $id ?>" class="btn-form-secondary">
+            <i class="fa-solid fa-list"></i> Editar
           </a>
         <?php endif; ?>
         <button type="submit" class="btn-form-primary">
@@ -120,8 +120,7 @@
     </form>
 
     <?php if (!empty($id)): ?>
-      <form action="/htdocs/sgs/index.php?resource=perfil&action=delete" method="POST"
-        style="margin-top: 12px;"
+      <form action="/htdocs/sgs/index.php?resource=perfil&action=delete" method="POST" style="margin-top: 12px;"
         onsubmit="return confirm('Deseja realmente excluir este perfil?');">
         <input type="hidden" name="id" value="<?= (int) $id ?>">
         <button type="submit" class="btn-form-secondary">

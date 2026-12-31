@@ -121,4 +121,13 @@ class Curso
 
         return $cursos;
     }
+public static function excluir(int $id): bool
+    {
+        $pdo = Conexao::getInstancia();
+
+        $stmt = $pdo->prepare('DELETE FROM cursos WHERE id = :id');
+        return $stmt->execute([':id' => $id]);
+    }
+
+
 }

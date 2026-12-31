@@ -135,4 +135,12 @@ class RedeSocial
 
         return $redes;
     }
+   public static function excluir(int $id): bool
+    {
+        $pdo = Conexao::getInstancia();
+
+        $stmt = $pdo->prepare('DELETE FROM redes_sociais WHERE id = :id');
+        return $stmt->execute([':id' => $id]);
+    }
+ 
 }

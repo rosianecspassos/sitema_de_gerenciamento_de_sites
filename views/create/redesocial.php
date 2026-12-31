@@ -13,7 +13,6 @@
     integrity="sha384-+PW0IDVGGwmpaBQvcXY+W0BcpHpITFB3dSfSoGvDdHtLbrLpSbpGcvtQRM/BJpz+"
     crossorigin="anonymous"></script>
   <link rel="stylesheet" href="/htdocs/sgs/public/css/form.css">
-
 </head>
 
 <body>
@@ -21,31 +20,32 @@
   $id = $id ?? ($redesocial?->getId() ?? '');
   $nome_socialmidia = $nome_socialmidia ?? ($redesocial?->getNomeRedeSocial() ?? '');
   $link_pagina = $link_pagina ?? ($redesocial?->getUrl() ?? '');
+  $linkExibicao = preg_replace('#^https?://#i', '', (string) $link_pagina);
 
   $opcoesIcones = [
-      ['classe' => 'fa-brands fa-facebook-f', 'nome' => 'Facebook'],
-      ['classe' => 'fa-brands fa-square-facebook', 'nome' => 'Facebook Square'],
-      ['classe' => 'fa-brands fa-github', 'nome' => 'GitHub'],
-      ['classe' => 'fa-brands fa-github-alt', 'nome' => 'GitHub Alt'],
-      ['classe' => 'fa-brands fa-square-github', 'nome' => 'GitHub Square'],
-      ['classe' => 'fa-brands fa-instagram', 'nome' => 'Instagram'],
-      ['classe' => 'fa-brands fa-linkedin-in', 'nome' => 'LinkedIn'],
-      ['classe' => 'fa-brands fa-linkedin', 'nome' => 'LinkedIn Full'],
-      ['classe' => 'fa-brands fa-whatsapp', 'nome' => 'WhatsApp'],
-      ['classe' => 'fa-brands fa-youtube', 'nome' => 'YouTube'],
+    ['classe' => 'fa-brands fa-facebook-f', 'nome' => 'Facebook'],
+    ['classe' => 'fa-brands fa-square-facebook', 'nome' => 'Facebook Square'],
+    ['classe' => 'fa-brands fa-github', 'nome' => 'GitHub'],
+    ['classe' => 'fa-brands fa-github-alt', 'nome' => 'GitHub Alt'],
+    ['classe' => 'fa-brands fa-square-github', 'nome' => 'GitHub Square'],
+    ['classe' => 'fa-brands fa-instagram', 'nome' => 'Instagram'],
+    ['classe' => 'fa-brands fa-linkedin-in', 'nome' => 'LinkedIn'],
+    ['classe' => 'fa-brands fa-linkedin', 'nome' => 'LinkedIn Full'],
+    ['classe' => 'fa-brands fa-whatsapp', 'nome' => 'WhatsApp'],
+    ['classe' => 'fa-brands fa-youtube', 'nome' => 'YouTube'],
   ];
 
   $iconeAtual = trim((string) ($icone ?? ($redesocial?->getIconeRedeSocial() ?? '')));
   if ($iconeAtual === '') {
-      $iconeAtual = $opcoesIcones[0]['classe'];
+    $iconeAtual = $opcoesIcones[0]['classe'];
   }
 
   $nomeIconeAtual = 'Ícone selecionado';
   foreach ($opcoesIcones as $op) {
-      if ($op['classe'] === $iconeAtual) {
-          $nomeIconeAtual = $op['nome'];
-          break;
-      }
+    if ($op['classe'] === $iconeAtual) {
+      $nomeIconeAtual = $op['nome'];
+      break;
+    }
   }
   ?>
 
@@ -57,8 +57,7 @@
       <span class="form-intro-line" aria-hidden="true"></span>
     </header>
 
-    <form action="/htdocs/sgs/index.php?resource=redes_sociais&action=store" method="POST"
-      class="social-form-card">
+    <form action="/htdocs/sgs/index.php?resource=redes_sociais&action=store" method="POST" class="social-form-card">
       <?php if (!empty($id)): ?>
         <input type="hidden" name="id" value="<?= htmlspecialchars((string) $id, ENT_QUOTES, 'UTF-8') ?>">
       <?php endif; ?>
@@ -66,15 +65,14 @@
       <div class="form-grid">
         <div class="form-group">
           <label for="icone">Selecionar Ícone *</label>
-          <input type="hidden" id="icone" name="icone"
-            value="<?= htmlspecialchars($iconeAtual, ENT_QUOTES, 'UTF-8') ?>" required>
+          <input type="hidden" id="icone" name="icone" value="<?= htmlspecialchars($iconeAtual, ENT_QUOTES, 'UTF-8') ?>"
+            required>
 
           <div class="icon-picker-wrapper" id="iconPicker">
             <button type="button" class="icon-picker-trigger" id="iconPickerTrigger" aria-expanded="false">
               <span class="icon-picker-selected">
                 <span class="icon-picker-badge">
-                  <i id="iconPreviewIcon"
-                    class="<?= htmlspecialchars($iconeAtual, ENT_QUOTES, 'UTF-8') ?>"
+                  <i id="iconPreviewIcon" class="<?= htmlspecialchars($iconeAtual, ENT_QUOTES, 'UTF-8') ?>"
                     aria-hidden="true"></i>
                 </span>
                 <span class="icon-picker-label" id="iconPreviewLabel">
@@ -90,8 +88,7 @@
                 <button type="button" class="icon-option-btn <?= $ativo ? 'is-active' : '' ?>"
                   data-value="<?= htmlspecialchars($op['classe'], ENT_QUOTES, 'UTF-8') ?>"
                   data-label="<?= htmlspecialchars($op['nome'], ENT_QUOTES, 'UTF-8') ?>">
-                  <i class="<?= htmlspecialchars($op['classe'], ENT_QUOTES, 'UTF-8') ?>"
-                    aria-hidden="true"></i>
+                  <i class="<?= htmlspecialchars($op['classe'], ENT_QUOTES, 'UTF-8') ?>" aria-hidden="true"></i>
                   <span><?= htmlspecialchars($op['nome'], ENT_QUOTES, 'UTF-8') ?></span>
                 </button>
               <?php endforeach; ?>
@@ -112,7 +109,7 @@
             <span class="input-group-text">https://</span>
             <input type="text" class="form-control" id="link_pagina" name="link_pagina"
               placeholder="Ex: facebook.com/user"
-              value="<?= htmlspecialchars((string) $link_pagina, ENT_QUOTES, 'UTF-8') ?>" required>
+              value="<?= htmlspecialchars((string) $linkExibicao, ENT_QUOTES, 'UTF-8') ?>" required>
           </div>
         </div>
       </div>
@@ -120,6 +117,9 @@
       <div class="form-actions">
         <a href="/htdocs/sgs/index.php?resource=perfil" class="btn-form-secondary">
           <i class="fa-solid fa-arrow-left"></i> Voltar
+        </a>
+        <a href="/htdocs/sgs/index.php?resource=redes_sociais&action=admin" class="btn-form-secondary">
+          <i class="fa-solid fa-list"></i> Editar
         </a>
         <button type="submit" class="btn-form-primary">
           <i class="fa-solid fa-floppy-disk"></i> Salvar
@@ -171,4 +171,4 @@
   </script>
 </body>
 
-
+</html>
