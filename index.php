@@ -25,12 +25,15 @@ require_once BASE_PATH . '/app/controllers/RedesSociaisController.php';
 require_once BASE_PATH . '/app/controllers/ProjetosController.php';
 require_once BASE_PATH . '/app/controllers/UsuariosController.php';
 require_once BASE_PATH . '/app/controllers/LoginController.php';
+require_once BASE_PATH . '/app/controllers/ExportController.php';
 
 use app\controllers\CompetenciasController;
 use app\controllers\CursosController;
 use app\controllers\ExperienciasController;
+use app\controllers\ExportController;
 use app\controllers\FormacoesController;
 use app\controllers\IdiomasController;
+use app\controllers\LoginController;
 use app\controllers\PerfilController;
 use app\controllers\ProjetosController;
 use app\controllers\RedesSociaisController;
@@ -40,12 +43,9 @@ use app\models\Curso;
 use app\models\Experiencia;
 use app\models\Formacao;
 use app\models\Idioma;
-use app\controllers\LoginController;
 
 $recurso = $_GET['resource'] ?? $_GET['recurso'] ?? 'perfil';
 $acao = $_GET['action'] ?? 'index';
-$cssVersion = (string) @filemtime(BASE_PATH . '/public/css/style.css');
-$sobreCssVersion = (string) @filemtime(BASE_PATH . '/public/css/sobre.css');
 
 if ($acao === 'sobre') {
     $recurso = 'sobre';
@@ -61,6 +61,8 @@ switch ($recurso) {
 
         $scriptDir = rtrim(str_replace('\\', '/', dirname($_SERVER['SCRIPT_NAME'] ?? '/')), '/');
         $baseUrl = ($scriptDir === '' || $scriptDir === '.') ? '' : $scriptDir;
+        $cssVersion = (string) @filemtime(BASE_PATH . '/public/css/style.css');
+        $sobreCssVersion = (string) @filemtime(BASE_PATH . '/public/css/sobre.css');
 
         $candidatosConteudoSobre = [
             BASE_PATH . '/views/sobre/store.php',
@@ -85,8 +87,8 @@ switch ($recurso) {
             <title>Sobre mim | Rosiane</title>
             <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
             <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-            <link rel="stylesheet" href="<?= htmlspecialchars($baseUrl, ENT_QUOTES, 'UTF-8') ?>/public/css/style.css">
-            <link rel="stylesheet" href="<?= htmlspecialchars($baseUrl, ENT_QUOTES, 'UTF-8') ?>/public/css/sobre.css">
+            <link rel="stylesheet" href="<?= htmlspecialchars($baseUrl, ENT_QUOTES, 'UTF-8') ?>/public/css/style.css?v=<?= urlencode($cssVersion) ?>">
+            <link rel="stylesheet" href="<?= htmlspecialchars($baseUrl, ENT_QUOTES, 'UTF-8') ?>/public/css/sobre.css?v=<?= urlencode($sobreCssVersion) ?>">
         </head>
 
         <body>
@@ -124,8 +126,6 @@ switch ($recurso) {
         </html>
         <?php
         break;
-
-    //Rotas 
 
     case 'cursos':
         $controller = new CursosController();
@@ -237,6 +237,11 @@ switch ($recurso) {
 
     case 'dashboard':
         require BASE_PATH . '/views/acesso/dashboard.php';
+        break;
+
+    case 'exportar':
+        $controller = new ExportController();
+        $controller->exportar();
         break;
 
     case 'perfil':

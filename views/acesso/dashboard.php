@@ -21,6 +21,10 @@
             </div>
 
             <div class="dashboard-header-actions">
+                <a href="/htdocs/sgs/index.php?resource=exportar" class="btn-dash-export"
+                    onclick="return confirm('Gerar/atualizar a pasta dist/ com HOME, SOBRE e PROJETOS?');">
+                    <i class="fa-solid fa-file-export" aria-hidden="true"></i> Exportar site
+                </a>
                 <a href="/htdocs/sgs/index.php?resource=perfil" class="btn-dash-secondary">
                     <i class="fa-solid fa-eye"></i> Ver Currículo
                 </a>
@@ -29,7 +33,13 @@
                 </a>
             </div>
         </header>
-
+<?php if (!empty($_SESSION['flash_sucesso'])): ?>
+            <div class="dashboard-alert-success">
+                <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
+                <span><?= htmlspecialchars($_SESSION['flash_sucesso'], ENT_QUOTES, 'UTF-8') ?></span>
+            </div>
+            <?php unset($_SESSION['flash_sucesso']); ?>
+        <?php endif; ?>
         <section class="dashboard-section">
             <h2 class="section-heading">Conteúdo do Currículo</h2>
             <div class="dashboard-grid">
