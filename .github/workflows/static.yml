@@ -1,0 +1,40 @@
+name: Deploy dist to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: https://rosianecspassos.github.io
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout SGS
+        uses: actions/checkout@v4
+
+      - name: Verify dist directory
+        run: |
+          test -d dist
+          test -f dist/index.html
+
+      - name: Upload dist artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
+ 
